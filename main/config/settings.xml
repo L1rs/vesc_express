@@ -135,7 +135,7 @@ p, li { white-space: pre-wrap; }
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:'Sans Serif';&quot;&gt;Wifi network password in station mode. Can usually be found on a sticker on the router.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</description>
             <cDefine>CONF_WIFI_STA_KEY</cDefine>
             <valString></valString>
-            <maxLen>25</maxLen>
+            <maxLen>63</maxLen>
         </wifi_sta_key>
         <wifi_ap_ssid>
             <longName>Access Point SSID</longName>

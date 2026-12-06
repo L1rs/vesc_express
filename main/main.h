@@ -31,7 +31,7 @@ typedef struct {
 	int can_status_rate_hz;
 	WIFI_MODE wifi_mode;
 	char wifi_sta_ssid[36];
-	char wifi_sta_key[26];
+	char wifi_sta_key[64]; // WPA2 passphrase: up to 63 chars + NUL
 	char wifi_ap_ssid[36];
 	char wifi_ap_key[26];
 	bool use_tcp_local;
