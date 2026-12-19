@@ -31,6 +31,7 @@
 
 #if CONFIG_ESP_WIFI_ENABLED || CONFIG_ESP_WIFI_REMOTE_ENABLED
 #include "esp_wifi.h"
+#include "esp_mac.h"
 #endif
 #include "nvs_flash.h"
 #include "esp_partition.h"
@@ -217,6 +218,11 @@ void terminal_process_string(char *str) {
 			commands_printf("WIFI Channel      : ESP_ERR_WIFI_NOT_INIT");
 		} else {
 			commands_printf("WIFI Channel      : error %d", ch_res);
+		}
+
+		wifi_ap_record_t ap;
+		if (esp_wifi_sta_get_ap_info(&ap) == ESP_OK) {
+			commands_printf("WIFI AP           : " MACSTR ", %d dBm", MAC2STR(ap.bssid), ap.rssi);
 		}
 		#else
 		(void)ch_primary;

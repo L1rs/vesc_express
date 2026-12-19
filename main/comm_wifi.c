@@ -535,6 +535,13 @@ void comm_wifi_init(void) {
 				.ssid = "",
 				.password = "",
 				.threshold.authmode = WIFI_AUTH_WEP,
+				// Several APs can share the SSID (mesh). The default fast scan takes the
+				// first one found, even if it is barely in range.
+				.scan_method = WIFI_ALL_CHANNEL_SCAN,
+				.sort_method = WIFI_CONNECT_AP_BY_SIGNAL,
+				// After a power cut the AP can still hold the old association and refuse
+				// the first attempt. Retry before falling back to a weaker AP.
+				.failure_retry_cnt = 5,
 			},
 		};
 
